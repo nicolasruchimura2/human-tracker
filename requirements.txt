@@ -1,0 +1,16 @@
+# Rastreio ocular via webcam — dependências
+# Testado em Windows 11 com Python 3.14 e as versões indicadas em comentário.
+# Compatível com Python 3.10 a 3.14.
+#
+# Nota sobre o OpenCV: o MediaPipe depende de "opencv-contrib-python", que já
+# inclui tudo o que o "opencv-python" oferece. Instalar os dois pacotes ao mesmo
+# tempo causa conflitos (ambos instalam o módulo "cv2"), por isso só se usa o
+# pacote contrib.
+
+opencv-contrib-python>=4.9,<6      # testado: 5.1.0.95
+mediapipe>=0.10.14,<2              # testado: 1.5.0 (API Tasks: FaceLandmarker)
+numpy>=1.26,<3                     # testado: 2.5.5
+scikit-learn>=1.3,<2               # testado: 1.10.0
+scipy>=1.11,<2                     # testado: 1.18.1
+pillow>=10.1,<14                   # testado: 13.0.0 (texto com acentos e captura do ecrã)
+pyautogui>=0.9.54,<1               # testado: 0.9.54 (apenas para o controlo de rato)
