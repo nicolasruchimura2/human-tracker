@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Dados locais e resultados (nada de imagens de pessoas no repositório)
+dados/
+resultados/
+
+# Modelos: transferidos e verificados automaticamente (SHA-256) para modelos/
+modelos/*.task
+modelos/*.tflite
+modelos/*.onnx
+modelos/*.tmp
+modelos/.transferencia-*

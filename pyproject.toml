@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "human-tracker"
+dynamic = ["version"]
+description = "Deteção de pessoas, pose corporal e movimento em tempo real (webcam ou vídeo), 100 % local."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "opencv-contrib-python>=4.9,<6",
+    "mediapipe>=0.10.14,<2",
+    "onnxruntime>=1.17,<2",
+    "numpy>=1.26,<3",
+    "scipy>=1.11,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+human-tracker = "human_tracker.aplicacao:main"
+human-tracker-avaliar = "human_tracker.avaliacao:main"
+
+[tool.setuptools]
+packages = ["human_tracker"]
+
+[tool.setuptools.dynamic]
+version = { attr = "human_tracker.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+extend-exclude = [".venv", "modelos", "dados", "resultados"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "BLE", "SIM"]
+ignore = [
+    "E501",   # linhas longas: tabelas e mensagens ficam legíveis numa linha
+    "B905",   # zip(strict=...) só existe a partir do Python 3.10 e não acrescenta nada aqui
+    "SIM108", # ternários nem sempre são mais legíveis
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B", "SIM"]
