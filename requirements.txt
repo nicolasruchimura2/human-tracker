@@ -1,4 +1,4 @@
-# Human Movement Tracker — dependências
+# Human Movement Tracker — dependências de execução
 # Testado em Windows 11 com Python 3.14 e as versões indicadas em comentário.
 # Compatível com Python 3.10 a 3.14.
 #
@@ -6,8 +6,13 @@
 # inclui tudo o que o "opencv-python" oferece. Instalar os dois pacotes ao mesmo
 # tempo causa conflitos (ambos instalam o módulo "cv2"), por isso só se usa o
 # pacote contrib.
+#
+# Aceleração por GPU (opcional, para os modelos YOLOX/RTMPose): substitua
+# "onnxruntime" por "onnxruntime-directml" (qualquer GPU DirectX 12 no Windows)
+# ou "onnxruntime-gpu" (NVIDIA + CUDA). O programa escolhe-a sozinho.
 
 opencv-contrib-python>=4.9,<6      # testado: 5.1.0.95
 mediapipe>=0.10.14,<2              # testado: 1.5.0 (API Tasks: PoseLandmarker e ObjectDetector)
+onnxruntime>=1.17,<2               # testado: 1.32.0 (YOLOX e RTMPose)
 numpy>=1.26,<3                     # testado: 2.5.5
-pillow>=10.1,<14                   # testado: 13.0.0 (texto Unicode com acentos)
+scipy>=1.11,<2                     # testado: 1.18.1 (associação ótima no rastreador)
