@@ -6,10 +6,11 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from main import desenhar_estado
-from src.detetor_movimento import DetetorMovimento
-from src.detetor_pessoas import Deteccao, RastreadorPessoas, desenhar_pessoas
-from src.rastreador_corporal import PontoCorporal, PoseCorporal, desenhar_poses
+from human_tracker.aplicacao import desenhar_estado
+from human_tracker.detetor_movimento import DetetorMovimento
+from human_tracker.detetor_pessoas import Deteccao, desenhar_pessoas
+from human_tracker.pose import PontoCorporal, PoseCorporal, desenhar_poses
+from human_tracker.rastreador_pessoas import RastreadorPessoas
 
 
 class DetetorMovimentoTest(unittest.TestCase):
@@ -53,14 +54,14 @@ class StatusOverlayTest(unittest.TestCase):
         rastreador = RastreadorPessoas(deteccoes_para_mostrar=1)
         pessoas = rastreador.atualizar([Deteccao((20, 20, 100, 160), 0.9)])
         frame = np.zeros((200, 160, 3), dtype=np.uint8)
-        with patch("src.detetor_pessoas.cv2.putText", wraps=cv2.putText) as put_text:
+        with patch("human_tracker.detetor_pessoas.cv2.putText", wraps=cv2.putText) as put_text:
             desenhar_pessoas(frame, pessoas)
 
         self.assertEqual([call.args[1] for call in put_text.call_args_list], ["human"])
 
     def test_status_words_have_no_numeric_values_and_movement_is_fixed_red(self) -> None:
         frame = np.zeros((240, 320, 3), dtype=np.uint8)
-        with patch("main.cv2.putText", wraps=cv2.putText) as put_text:
+        with patch("human_tracker.aplicacao.cv2.putText", wraps=cv2.putText) as put_text:
             desenhar_estado(frame, humano=False, movimento=True)
             desenhar_estado(frame, humano=True, movimento=True)
 

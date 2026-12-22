@@ -9,13 +9,14 @@ import unittest
 import cv2
 import numpy as np
 
-from main import PERFIS_QUALIDADE
-from src.camara_assincrona import CamaraAssincrona
-from src.detetor_movimento import DetetorMovimento, fundir_regioes
-from src.detetor_pessoas import MODELOS_PESSOAS, Deteccao, fundir_deteccoes
-from src.rastreador_corporal import MODELOS_POSE, PontoCorporal, PoseCorporal, SuavizadorPoses, caixa_pose
-from src.suavizacao import FiltroUmEuro
-from src.utilitarios import ErroCamara
+from human_tracker.camara import ErroCamara
+from human_tracker.camara_assincrona import CamaraAssincrona
+from human_tracker.detetor_movimento import DetetorMovimento, fundir_regioes
+from human_tracker.detetor_pessoas import Deteccao, fundir_deteccoes
+from human_tracker.modelos import MODELOS
+from human_tracker.pipeline import DETETORES, PERFIS
+from human_tracker.pose import MOTORES_POSE, PontoCorporal, PoseCorporal, SuavizadorPoses, caixa_pose
+from human_tracker.suavizacao import FiltroUmEuro
 
 
 def pose_em(cx: float, cy: float, visibilidade: float = 1.0, ruido: np.ndarray | None = None) -> PoseCorporal:
@@ -95,7 +96,7 @@ class FusaoTest(unittest.TestCase):
 
 class RastreadorPessoasMovimentoTest(unittest.TestCase):
     def test_small_fast_person_does_not_leave_ghost_trail(self) -> None:
-        from src.detetor_pessoas import RastreadorPessoas
+        from human_tracker.rastreador_pessoas import RastreadorPessoas
 
         rastreador = RastreadorPessoas()
         for i in range(30):  # pessoa de 30x80 px a andar 25 px/fotograma (IoU entre fotogramas ≈ 0,1)
@@ -106,7 +107,7 @@ class RastreadorPessoasMovimentoTest(unittest.TestCase):
                 self.assertAlmostEqual(visiveis[0].caixa[0], x, delta=15)
 
     def test_lost_person_disappears_quickly_but_keeps_association(self) -> None:
-        from src.detetor_pessoas import RastreadorPessoas
+        from human_tracker.rastreador_pessoas import RastreadorPessoas
 
         rastreador = RastreadorPessoas()
         det_caixa = Deteccao((100, 100, 200, 400), 0.9)
@@ -189,9 +190,12 @@ class CamaraAssincronaTest(unittest.TestCase):
 
 class PerfisTest(unittest.TestCase):
     def test_profiles_use_known_models(self) -> None:
-        for modelo_pessoas, modelo_pose in PERFIS_QUALIDADE.values():
-            self.assertIn(modelo_pessoas, MODELOS_PESSOAS)
-            self.assertIn(modelo_pose, MODELOS_POSE)
+        for perfil in PERFIS.values():
+            self.assertIn(perfil.detetor, DETETORES)
+            self.assertIn(perfil.pose, MOTORES_POSE)
+            # todos os modelos usados existem no catálogo (com URL e SHA-256)
+            self.assertIn(perfil.detetor, MODELOS)
+            self.assertIn(perfil.pose, MODELOS)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ import threading
 
 import numpy as np
 
-from .utilitarios import Camara, ErroCamara
+from .camara import Camara, ErroCamara
 
 
 class CamaraAssincrona:
@@ -73,7 +73,7 @@ class CamaraAssincrona:
         self._thread.join(timeout=2.0)
         self._camara.libertar()
 
-    def __enter__(self) -> "CamaraAssincrona":
+    def __enter__(self) -> CamaraAssincrona:
         return self
 
     def __exit__(self, *_: object) -> None:

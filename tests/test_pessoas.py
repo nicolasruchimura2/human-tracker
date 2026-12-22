@@ -4,7 +4,8 @@ import unittest
 
 import numpy as np
 
-from src.detetor_pessoas import Deteccao, RastreadorPessoas, calcular_iou, desenhar_pessoas
+from human_tracker.detetor_pessoas import Deteccao, calcular_iou, desenhar_pessoas
+from human_tracker.rastreador_pessoas import RastreadorPessoas
 
 
 def det(x0: float, y0: float, x1: float, y1: float) -> Deteccao:
